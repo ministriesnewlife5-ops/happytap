@@ -1,0 +1,13 @@
+# passwords, keys and customer data: these stay on the server, never in git
+/private/*
+!/private/README.txt
+!/private/.env.example
+!/private/supabase.example.json
+/public_html/u/*
+!/public_html/u/README.txt
+*.sqlite
+*.sqlite-*
+
+# the large how-to films: get-films.php fetches them
+/public_html/how-one-*.mp4
+/public_html/how-team-*.mp4
