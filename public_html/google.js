@@ -1,0 +1,3 @@
+// Google's own sign-in button. It appears once the owner has put the client ID in; the server checks what Google sends back.
+if(window.SRV){let busy=0;SRV.gbtn=(b,ok,no)=>{if(!b)return;const go=()=>{google.accounts.id.initialize({client_id:SRV.google,callback:r=>SRV.api('auth/google',{credential:r.credential}).then(ok,e=>no(e.message))});google.accounts.id.renderButton(b,{theme:'outline',size:'large',shape:'pill',width:Math.min(320,b.clientWidth||320),text:'continue_with'})};
+if(window.google?.accounts)return go();if(busy)return;busy=1;const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=()=>{busy=0;go()};document.head.append(s)}}

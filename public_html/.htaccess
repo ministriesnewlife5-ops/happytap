@@ -1,0 +1,19 @@
+<IfModule mod_headers.c>
+Header set X-Robots-Tag "noindex, nofollow"
+# every script is asked for with ?v=<its contents>, so a browser may keep it until it changes
+<FilesMatch "\.js$">
+Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
+</IfModule>
+Options -Indexes
+DirectoryIndex index.php
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^(ht|cat|keys|book|mailing|mailart|mailq|life|cron)\.php$ - [F]
+RewriteRule ^(shell|page)\.html$ - [F]
+RewriteRule ^index\.html$ index.php [L]
+RewriteRule ^u/.*\.(php|phtml|html?|js|svg)$ - [F,NC]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^[A-Za-z0-9-]+(/[A-Za-z0-9-]+)?/?$ index.php [L]
+</IfModule>
